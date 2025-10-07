@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Rifa Reir! ASIGBO 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Colores corporativos de ASIGBO */
+            background: linear-gradient(135deg, #2c5aa0 0%, #1e3c72 50%, #2c5aa0 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decoración de fondo animada */
+        .bg-decoration {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.08;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .circle:nth-child(1) { width: 300px; height: 300px; background: #ffc107; top: 10%; left: 5%; animation-delay: 0s; }
+        .circle:nth-child(2) { width: 200px; height: 200px; background: #ff6f00; top: 60%; right: 10%; animation-delay: 2s; }
+        .circle:nth-child(3) { width: 150px; height: 150px; background: #8bc34a; bottom: 15%; left: 15%; animation-delay: 4s; }
+        .circle:nth-child(4) { width: 250px; height: 250px; background: #00bcd4; top: 40%; right: 25%; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-30px) scale(1.1); }
+        }
+
+        /* Header con logo y redes sociales */
+        .header {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.95);
+            padding: 20px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+            gap: 30px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-center {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2c5aa0, #1e3c72);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        .header-subtitle {
+            font-size: 1rem;
+            color: #666;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .decorative-line {
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffc107, #ff6f00, #ffc107, transparent);
+            border-radius: 10px;
+        }
+
+        .social-media {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #2c5aa0;
+            text-align: right;
+        }
+
+        .social-media strong {
+            color: #1e3c72;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        /* Modal de felicitaciones final */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .modal-overlay.visible {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #2c5aa0, #1e3c72);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: slideUp 0.8s ease-out;
+            border: 5px solid #ffc107;
+        }
+
+        .modal-content h2 {
+            color: #ffc107;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .modal-content p {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .modal-logo {
+            width: 200px;
+            margin: 20px 0;
+        }
+
+        .btn-cerrar-modal {
+            background: linear-gradient(135deg, #ffc107, #ff6f00);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255,193,7,0.5);
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-cerrar-modal:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255,193,7,0.7);
+        }
+
+        /* Título principal ultra atractivo */
+        .main-title {
+            background: linear-gradient(135deg, #ffc107 0%, #ff6f00 50%, #ffc107 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 4rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255,193,7,0.5);
+            animation: titlePulse 2s ease-in-out infinite;
+            position: relative;
+            z-index: 10;
+        }
+
+        .subtitle {
+            color: white;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Contenedor principal */
+        .container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            max-width: 1400px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Cada ruleta más atractiva */
+        .ruleta-container {
+            background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(240,240,240,0.98));
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+            flex: 1;
+            min-width: 320px;
+            max-width: 550px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 4px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+
+        .ruleta-container::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(135deg, #ffc107, #ff6f00, #8bc34a, #00bcd4);
+            border-radius: 25px;
+            z-index: -1;
+            animation: borderRotate 3s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .ruleta-container h2 {
+            color: #2c5aa0;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Canvas con efecto brillante */
+        canvas {
+            border: 6px solid #ffc107;
+            border-radius: 50%;
+            box-shadow: 0 10px 40px rgba(255,193,7,0.6), inset 0 0 20px rgba(255,193,7,0.2);
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 10px 40px rgba(255,193,7,0.6), inset 0 0 20px rgba(255,193,7,0.2); }
+            to { box-shadow: 0 10px 60px rgba(255,193,7,0.9), inset 0 0 30px rgba(255,193,7,0.4); }
+        }
+
+        .config {
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .config label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1e3c72;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .config input {
+            width: 100%;
+            padding: 12px;
+            border: 3px solid #ffc107;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .config input:focus {
+            outline: none;
+            border-color: #ff6f00;
+            box-shadow: 0 0 15px rgba(255,193,7,0.5);
+            transform: scale(1.02);
+        }
+
+        /* Botón ultra atractivo */
+        button {
+            background: linear-gradient(135deg, #ffc107 0%, #ff6f00 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255,111,0,0.5);
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255,111,0,0.7);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .resultado {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #2c5aa0;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            animation: resultPulse 1s ease-in-out;
+        }
+
+        @keyframes resultPulse {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Sección del código ganador */
+        .codigo-ganador-section {
+            width: 100%;
+            max-width: 800px;
+            margin-top: 30px;
+            background: linear-gradient(135deg, #ffc107, #ff6f00);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 50px rgba(255,193,7,0.6);
+            position: relative;
+            z-index: 10;
+            display: none;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .codigo-ganador-section.visible {
+            display: block;
+        }
+
+        .codigo-ganador-section h3 {
+            color: white;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .codigo-display {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .codigo-numero {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #2c5aa0;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+            animation: resultPulse 1s ease-in-out;
+        }
+
+        .codigo-mensaje {
+            font-size: 1.3rem;
+            color: #ff6f00;
+            font-weight: 600;
+        }
+
+        /* Sección de premios y ganadores */
+        .premios-section {
+            width: 100%;
+            max-width: 1400px;
+            margin-top: 40px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 10;
+        }
+
+        .premios-section h3 {
+            color: #2c5aa0;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .premio-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            transition: all 0.3s;
+            border-left: 6px solid #ffc107;
+        }
+
+        .premio-grande {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+        }
+
+        .premio-pequeno {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+        }
+
+        .premio-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .premio-info {
+            flex: 1;
+        }
+
+        .premio-numero {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c5aa0;
+            margin-bottom: 5px;
+        }
+
+        .premio-nombre {
+            font-size: 1.2rem;
+            color: #1e3c72;
+            font-weight: 600;
+        }
+
+        .premio-ganador {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ff6f00;
+            min-width: 150px;
+            text-align: right;
+        }
+
+        .controles-premios {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-premio {
+            background: linear-gradient(135deg, #8bc34a, #689f38);
+            padding: 15px 30px;
+            font-size: 1rem;
+        }
+
+        .btn-exportar {
+            background: linear-gradient(135deg, #00bcd4, #0097a7);
+            padding: 15px 30px;
+            font-size: 1rem;
+        }
+
+        .btn-limpiar {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            padding: 15px 30px;
+            font-size: 1rem;
+        }
+
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .logo-asigbo {
+                width: 150px;
+            }
+
+            .container {
+                flex-direction: column;
+            }
+
+            .ruleta-container {
+                max-width: 100%;
+            }
+
+            .premio-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .premio-ganador {
+                text-align: center;
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decoración de fondo -->
+    <div class="bg-decoration">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <!-- Canvas para confeti -->
+    <canvas id="confetti"></canvas>
+
+    <!-- Modal de felicitaciones final -->
+    <div class="modal-overlay" id="modalFinal">
+        <div class="modal-content">
+            <h2>🎉 ¡Felicidades! 🎉</h2>
+            <img src="img/logo.jpg" alt="Logo ASIGBO" class="modal-logo">
+            <p>
+                ¡A todos los ganadores!<br><br>
+                Gracias por apoyar a la<br>
+                <strong>Rifa REIR ASIGBO 2025</strong>
+            </p>
+            <p style="font-size: 1.2rem; color: #ffc107;">
+                📸 @asigbo_gt<br>
+                📘 Asociación Isabel Gutiérrez de Bosch
+            </p>
+            <button class="btn-cerrar-modal" onclick="cerrarModalFinal()">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Header con logo y redes sociales -->
+    <div class="header">
+        <div class="logo-container">
+            <img src="img/logo.jpg" alt="Logo ASIGBO" style="width: 180px; height: auto; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+        </div>
+        
+        <div class="header-center">
+            <div class="header-title">Asociación Isabel Gutiérrez de Bosch</div>
+            <div class="decorative-line"></div>
+            <div class="header-subtitle">Trabajando por el desarrollo comunitario</div>
+        </div>
+        
+        <div class="social-media">
+            <div class="social-item">
+                <span>📸</span>
+                <div><strong>Instagram:</strong> @asigbo_gt</div>
+            </div>
+            <div class="social-item">
+                <span>📘</span>
+                <div><strong>Facebook:</strong> Asociación Isabel Gutiérrez de Bosch</div>
+            </div>
+            <div class="social-item" style="color: #ff6f00; font-weight: 600;">
+                <span>🔴</span>
+                <div>¡Transmisión en vivo!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Título principal -->
+    <h1 class="main-title">¡Rifa Reir! 🎉</h1>
+    <p class="subtitle">¡Gira las ruletas y descubre a los ganadores!</p>
+
+    <!-- Contenedor de ruletas -->
+    <div class="container">
+        <div class="ruleta-container">
+            <h2>🎯 Ruleta de Lista</h2>
+            <canvas id="ruletaLista" width="300" height="300"></canvas>
+            <div class="config">
+                <label for="maxLista">Número máximo de listas:</label>
+                <input type="number" id="maxLista" value="300" min="1" max="1000">
+            </div>
+            <button id="btnLista">🎲 Girar Ruleta</button>
+            <div class="resultado" id="resultadoLista">-</div>
+        </div>
+
+        <div class="ruleta-container">
+            <h2>🎲 Ruleta de Número</h2>
+            <canvas id="ruletaNumero" width="300" height="300"></canvas>
+            <div class="config">
+                <label for="maxNumero">Número máximo:</label>
+                <input type="number" id="maxNumero" value="23" min="1" max="100">
+            </div>
+            <button id="btnNumero">🎲 Girar Ruleta</button>
+            <div class="resultado" id="resultadoNumero">-</div>
+        </div>
+    </div>
+
+    <!-- Sección del código ganador -->
+    <div class="codigo-ganador-section" id="codigoGanadorSection">
+        <h3>🎉 ¡Código Ganador! 🎉</h3>
+        <div class="codigo-display">
+            <div class="codigo-numero" id="codigoGanadorDisplay">-</div>
+            <div class="codigo-mensaje">¡Felicidades al ganador!</div>
+        </div>
+    </div>
+
+    <!-- Sección de premios y ganadores -->
+    <div class="premios-section">
+        <h3>🏆 Premios y Ganadores</h3>
+        
+        <div id="listaPremios">
+            <div class="premio-item premio-grande">
+                <div class="premio-info">
+                    <div class="premio-numero">Premio 1 🌟</div>
+                    <div class="premio-nombre">Lavadora de ropa marca Whirlpool</div>
+                </div>
+                <div class="premio-ganador" id="ganador1">-</div>
+            </div>
+
+            <div class="premio-item premio-pequeno">
+                <div class="premio-info">
+                    <div class="premio-numero">Premio 2 🎁</div>
+                    <div class="premio-nombre">Gift Card CEMACO</div>
+                </div>
+                <div class="premio-ganador" id="ganador2">-</div>
+            </div>
+
+            <div class="premio-item premio-grande">
+                <div class="premio-info">
+                    <div class="premio-numero">Premio 3 🌟</div>
+                    <div class="premio-nombre">TV Smart RCA Roku RC40</div>
+                </div>
+                <div class="premio-ganador" id="ganador3">-</div>
+            </div>
+
+            <div class="premio-item premio-pequeno">
+                <div class="premio-info">
+                    <div class="premio-numero">Premio 4 🎁</div>
+                    <div class="premio-nombre">Gift Card SIMAN</div>
+                </div>
+                <div class="premio-ganador" id="ganador4">-</div>
+            </div>
+
+            <div class="premio-item premio-grande">
+                <div class="premio-info">
+                    <div class="premio-numero">Premio 5 🌟</div>
+                    <div class="premio-nombre">Tablet Galaxy S6 Lite 64GB</div>
+                </div>
+                <div class="premio-ganador" id="ganador5">-</div>
+            </div>
+
+            <div class="premio-item premio-pequeno">
+                <div class="premio-info">
+                    <div class="premio-numero">Premio 6 🎁</div>
+                    <div class="premio-nombre">Gift Card CEMACO</div>
+                </div>
+                <div class="premio-ganador" id="ganador6">-</div>
+            </div>
+
+            <div class="premio-item premio-pequeno">
+                <div class="premio-info">
+                    <div class="premio-numero">Premio 7 🎁</div>
+                    <div class="premio-nombre">Gift Card SIMAN</div>
+                </div>
+                <div class="premio-ganador" id="ganador7">-</div>
+            </div>
+        </div>
+
+        <div class="controles-premios">
+            <button class="btn-premio" id="btnAsignarPremio">🎯 Asignar al Siguiente Premio</button>
+            <button class="btn-exportar" id="btnExportar">💾 Exportar Ganadores</button>
+            <button class="btn-limpiar" id="btnLimpiar">🔄 Limpiar Todo</button>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // CLASE RULETA
+        // ========================================
+        class Ruleta {
+            constructor(canvasId, maxValue) {
+                this.canvas = document.getElementById(canvasId);
+                this.ctx = this.canvas.getContext('2d');
+                this.maxValue = maxValue;
+                this.rotation = 0; // Ángulo de rotación actual
+                this.spinning = false;
+                this.result = null;
+                
+                // Colores corporativos de ASIGBO
+                this.colors = ['#2c5aa0', '#ffc107', '#ff6f00', '#8bc34a', '#00bcd4'];
+                
+                this.draw();
+            }
+
+            draw() {
+                const centerX = this.canvas.width / 2;
+                const centerY = this.canvas.height / 2;
+                const radius = 140;
+
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+                const anglePerSegment = (2 * Math.PI) / this.maxValue;
+
+                // Dibuja cada sector
+                for (let i = 0; i < this.maxValue; i++) {
+                    const angle = this.rotation + (i * anglePerSegment);
+                    
+                    this.ctx.save();
+                    this.ctx.fillStyle = this.colors[i % this.colors.length];
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(centerX, centerY);
+                    this.ctx.arc(centerX, centerY, radius, angle, angle + anglePerSegment);
+                    this.ctx.lineTo(centerX, centerY);
+                    this.ctx.fill();
+                    
+                    // Borde blanco
+                    this.ctx.strokeStyle = 'white';
+                    this.ctx.lineWidth = 2;
+                    this.ctx.stroke();
+                    
+                    // Dibuja números si hay 50 o menos
+                    if (this.maxValue <= 50) {
+                        const textAngle = angle + (anglePerSegment / 2);
+                        const textRadius = radius * 0.7;
+                        const textX = centerX + Math.cos(textAngle) * textRadius;
+                        const textY = centerY + Math.sin(textAngle) * textRadius;
+                        
+                        this.ctx.translate(textX, textY);
+                        this.ctx.rotate(textAngle + Math.PI / 2);
+                        this.ctx.fillStyle = 'white';
+                        this.ctx.font = 'bold 14px Poppins';
+                        this.ctx.textAlign = 'center';
+                        this.ctx.textBaseline = 'middle';
+                        this.ctx.shadowColor = 'rgba(0,0,0,0.7)';
+                        this.ctx.shadowBlur = 3;
+                        this.ctx.fillText(i + 1, 0, 0);
+                    }
+                    
+                    this.ctx.restore();
+                }
+
+                // Centro brillante
+                const gradient = this.ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, 25);
+                gradient.addColorStop(0, '#ffffff');
+                gradient.addColorStop(1, '#ffc107');
+                
+                this.ctx.fillStyle = gradient;
+                this.ctx.beginPath();
+                this.ctx.arc(centerX, centerY, 25, 0, 2 * Math.PI);
+                this.ctx.fill();
+                this.ctx.strokeStyle = '#ff6f00';
+                this.ctx.lineWidth = 4;
+                this.ctx.stroke();
+
+                // Flecha indicadora (arriba)
+                this.ctx.fillStyle = '#ff6f00';
+                this.ctx.shadowColor = 'rgba(255, 111, 0, 0.8)';
+                this.ctx.shadowBlur = 15;
+                this.ctx.beginPath();
+                this.ctx.moveTo(centerX, 5);
+                this.ctx.lineTo(centerX - 20, 45);
+                this.ctx.lineTo(centerX + 20, 45);
+                this.ctx.closePath();
+                this.ctx.fill();
+                this.ctx.shadowBlur = 0;
+            }
+
+            spin() {
+                if (this.spinning) return;
+
+                this.spinning = true;
+                this.result = null;
+
+                // Número ganador aleatorio
+                const winningNumber = Math.floor(Math.random() * this.maxValue) + 1;
+                
+                const anglePerSegment = (2 * Math.PI) / this.maxValue;
+                
+                // Calcula cuánto girar para que el número ganador quede arriba
+                // La flecha está en ángulo 0 (apuntando hacia arriba en coordenadas canvas = -90° en círculo)
+                // Queremos que el centro del sector ganador quede en -90° (3π/2 o -π/2)
+                
+                const winningAngle = (winningNumber - 1) * anglePerSegment + (anglePerSegment / 2);
+                const targetRotation = (Math.PI * 1.5) - winningAngle;
+                
+                // Añade vueltas completas
+                const extraSpins = 5 + Math.random() * 3;
+                const totalRotation = this.rotation + (Math.PI * 2 * extraSpins) + targetRotation - this.rotation;
+
+                // Animación
+                const duration = 5000;
+                const startTime = Date.now();
+                const startRotation = this.rotation;
+
+                const animate = () => {
+                    const now = Date.now();
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    // Easing
+                    const eased = 1 - Math.pow(1 - progress, 4);
+                    
+                    this.rotation = startRotation + (totalRotation * eased);
+                    this.draw();
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        this.result = winningNumber;
+                        this.spinning = false;
+                        this.playSound();
+                    }
+                };
+                
+                animate();
+                
+                return new Promise(resolve => {
+                    const check = setInterval(() => {
+                        if (!this.spinning) {
+                            clearInterval(check);
+                            resolve(this.result);
+                        }
+                    }, 100);
+                });
+            }
+
+            updateMaxValue(newMax) {
+                if (!this.spinning) {
+                    this.maxValue = newMax;
+                    this.rotation = 0;
+                    this.draw();
+                }
+            }
+
+            reset() {
+                if (!this.spinning) {
+                    this.rotation = 0;
+                    this.result = null;
+                    this.draw();
+                }
+            }
+
+            playSound() {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        const oscillator = audioCtx.createOscillator();
+                        const gainNode = audioCtx.createGain();
+
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioCtx.destination);
+
+                        oscillator.frequency.value = 800 + (i * 200);
+                        oscillator.type = 'sine';
+
+                        gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+
+                        oscillator.start(audioCtx.currentTime);
+                        oscillator.stop(audioCtx.currentTime + 0.3);
+                    }, i * 100);
+                }
+            }
+        }
+
+        // ========================================
+        // EFECTO DE CONFETI MEJORADO
+        // ========================================
+        class Confetti {
+            constructor() {
+                this.canvas = document.getElementById('confetti');
+                this.ctx = this.canvas.getContext('2d');
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+                this.particles = [];
+            }
+
+            createParticles() {
+                const colors = ['#ffc107', '#ff6f00', '#8bc34a', '#00bcd4', '#2c5aa0'];
+                
+                for (let i = 0; i < 200; i++) {
+                    this.particles.push({
+                        x: Math.random() * this.canvas.width,
+                        y: Math.random() * this.canvas.height - this.canvas.height,
+                        w: Math.random() * 12 + 6,
+                        h: Math.random() * 8 + 4,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        speedX: Math.random() * 4 - 2,
+                        speedY: Math.random() * 4 + 3,
+                        rotation: Math.random() * 360,
+                        rotationSpeed: Math.random() * 15 - 7.5
+                    });
+                }
+            }
+
+            animate() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+                for (let i = this.particles.length - 1; i >= 0; i--) {
+                    const p = this.particles[i];
+
+                    this.ctx.save();
+                    this.ctx.translate(p.x + p.w / 2, p.y + p.h / 2);
+                    this.ctx.rotate(p.rotation * Math.PI / 180);
+                    this.ctx.fillStyle = p.color;
+                    this.ctx.shadowColor = p.color;
+                    this.ctx.shadowBlur = 10;
+                    this.ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    this.ctx.restore();
+
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.rotation += p.rotationSpeed;
+
+                    if (p.y > this.canvas.height) {
+                        this.particles.splice(i, 1);
+                    }
+                }
+
+                if (this.particles.length > 0) {
+                    requestAnimationFrame(() => this.animate());
+                }
+            }
+
+            launch() {
+                this.particles = [];
+                this.createParticles();
+                this.animate();
+            }
+        }
+
+        // ========================================
+        // SISTEMA DE PREMIOS Y GANADORES
+        // ========================================
+        class SistemaPremios {
+            constructor() {
+                this.premios = [
+                    { numero: 1, nombre: 'Lavadora de ropa marca Whirlpool', tipo: 'grande' },
+                    { numero: 2, nombre: 'Gift Card CEMACO', tipo: 'pequeño' },
+                    { numero: 3, nombre: 'TV Smart RCA Roku RC40', tipo: 'grande' },
+                    { numero: 4, nombre: 'Gift Card SIMAN', tipo: 'pequeño' },
+                    { numero: 5, nombre: 'Tablet Galaxy S6 Lite 64GB', tipo: 'grande' },
+                    { numero: 6, nombre: 'Gift Card CEMACO', tipo: 'pequeño' },
+                    { numero: 7, nombre: 'Gift Card SIMAN', tipo: 'pequeño' }
+                ];
+                this.ganadores = {};
+                this.premioActual = 1;
+                this.combinacionesUsadas = new Set(); // Para evitar repetir combinaciones completas
+            }
+
+            asignarGanador(codigo) {
+                if (this.premioActual <= 7) {
+                    // Verificar si ya se usó esta combinación exacta
+                    if (this.combinacionesUsadas.has(codigo)) {
+                        alert('⚠️ Esta combinación ya fue sorteada. Por favor, gira nuevamente las ruletas.');
+                        return false;
+                    }
+                    
+                    // Guardar la combinación usada
+                    this.combinacionesUsadas.add(codigo);
+                    
+                    this.ganadores[this.premioActual] = codigo;
+                    document.getElementById(`ganador${this.premioActual}`).textContent = codigo;
+                    
+                    // Animación del ganador
+                    const elemento = document.getElementById(`ganador${this.premioActual}`);
+                    elemento.style.animation = 'resultPulse 0.8s ease-in-out';
+                    
+                    this.premioActual++;
+                    
+                    // Confeti al asignar ganador
+                    confetti.launch();
+                    
+                    // Si se completaron todos los premios, mostrar modal final
+                    if (this.premioActual > 7) {
+                        setTimeout(() => {
+                            mostrarModalFinal();
+                        }, 1000);
+                    }
+                    
+                    return true;
+                }
+                return false;
+            }
+
+            exportarGanadores() {
+                let texto = '🎉 GANADORES RIFA REIR ASIGBO 2025 🎉\n';
+                texto += '=' .repeat(50) + '\n\n';
+                
+                for (let i = 1; i <= 7; i++) {
+                    const premio = this.premios[i - 1];
+                    const ganador = this.ganadores[i] || 'Pendiente';
+                    const icono = premio.tipo === 'grande' ? '🌟' : '🎁';
+                    
+                    texto += `${icono} Premio ${i}: ${premio.nombre}\n`;
+                    texto += `   Ganador: ${ganador}\n\n`;
+                }
+                
+                texto += '=' .repeat(50) + '\n';
+                texto += 'Instagram: @asigbo_gt\n';
+                texto += 'Facebook: Asociación Isabel Gutiérrez de Bosch\n';
+                texto += '\n¡Felicidades a todos los ganadores!\n';
+                
+                // Crear archivo para descargar
+                const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Ganadores_Rifa_ASIGBO_2025.txt';
+                link.click();
+                URL.revokeObjectURL(url);
+                
+                alert('✅ Lista de ganadores exportada correctamente');
+            }
+
+            limpiarTodo() {
+                if (confirm('¿Estás seguro de que quieres limpiar todos los ganadores?')) {
+                    this.ganadores = {};
+                    this.premioActual = 1;
+                    this.combinacionesUsadas.clear();
+                    
+                    for (let i = 1; i <= 7; i++) {
+                        document.getElementById(`ganador${i}`).textContent = '-';
+                    }
+                    
+                    alert('✅ Todos los ganadores han sido limpiados');
+                    return true;
+                }
+                return false;
+            }
+        }
+
+        // ========================================
+        // INICIALIZACIÓN
+        // ========================================
+        
+        const ruletaLista = new Ruleta('ruletaLista', 300);
+        const ruletaNumero = new Ruleta('ruletaNumero', 23);
+        const confetti = new Confetti();
+        const sistemaPremios = new SistemaPremios();
+
+        let resultadoLista = null;
+        let resultadoNumero = null;
+        let ultimoCodigo = null;
+
+        // ========================================
+        // EVENTOS DE LOS BOTONES DE RULETAS
+        // ========================================
+
+        document.getElementById('btnLista').addEventListener('click', async () => {
+            const btn = document.getElementById('btnLista');
+            btn.disabled = true;
+            
+            const resultado = await ruletaLista.spin();
+            resultadoLista = resultado;
+            
+            document.getElementById('resultadoLista').textContent = resultado;
+            btn.disabled = false;
+            
+            verificarCodigoCompleto();
+        });
+
+        document.getElementById('btnNumero').addEventListener('click', async () => {
+            const btn = document.getElementById('btnNumero');
+            btn.disabled = true;
+            
+            const resultado = await ruletaNumero.spin();
+            resultadoNumero = resultado;
+            
+            document.getElementById('resultadoNumero').textContent = resultado;
+            btn.disabled = false;
+            
+            verificarCodigoCompleto();
+        });
+
+        // ========================================
+        // EVENTOS DE CONFIGURACIÓN
+        // ========================================
+
+        document.getElementById('maxLista').addEventListener('change', (e) => {
+            const newMax = parseInt(e.target.value);
+            if (newMax > 0 && newMax <= 1000) {
+                ruletaLista.updateMaxValue(newMax);
+                resultadoLista = null;
+                document.getElementById('resultadoLista').textContent = '-';
+            }
+        });
+
+        document.getElementById('maxNumero').addEventListener('change', (e) => {
+            const newMax = parseInt(e.target.value);
+            if (newMax > 0 && newMax <= 100) {
+                ruletaNumero.updateMaxValue(newMax);
+                resultadoNumero = null;
+                document.getElementById('resultadoNumero').textContent = '-';
+            }
+        });
+
+        // ========================================
+        // EVENTOS DE PREMIOS
+        // ========================================
+
+        document.getElementById('btnAsignarPremio').addEventListener('click', () => {
+            if (ultimoCodigo) {
+                const exito = sistemaPremios.asignarGanador(ultimoCodigo);
+                if (exito) {
+                    alert(`🎉 ¡Ganador asignado al Premio ${sistemaPremios.premioActual - 1}!\nCódigo: ${ultimoCodigo}`);
+                    
+                    // Limpiar resultados de las ruletas automáticamente
+                    resultadoLista = null;
+                    resultadoNumero = null;
+                    ultimoCodigo = null;
+                    document.getElementById('resultadoLista').textContent = '-';
+                    document.getElementById('resultadoNumero').textContent = '-';
+                    
+                    // Ocultar la sección de código ganador
+                    document.getElementById('codigoGanadorSection').classList.remove('visible');
+                    
+                    // Reiniciar las ruletas visualmente
+                    ruletaLista.reset();
+                    ruletaNumero.reset();
+                } else if (sistemaPremios.premioActual > 7) {
+                    alert('⚠️ Ya se asignaron todos los premios');
+                }
+            } else {
+                alert('⚠️ Primero gira ambas ruletas para obtener un código ganador');
+            }
+        });
+
+        document.getElementById('btnExportar').addEventListener('click', () => {
+            sistemaPremios.exportarGanadores();
+        });
+
+        document.getElementById('btnLimpiar').addEventListener('click', () => {
+            if (sistemaPremios.limpiarTodo()) {
+                resultadoLista = null;
+                resultadoNumero = null;
+                ultimoCodigo = null;
+                document.getElementById('resultadoLista').textContent = '-';
+                document.getElementById('resultadoNumero').textContent = '-';
+                
+                // Ocultar la sección de código ganador
+                document.getElementById('codigoGanadorSection').classList.remove('visible');
+                
+                // Reiniciar las ruletas visualmente
+                ruletaLista.reset();
+                ruletaNumero.reset();
+            }
+        });
+
+        // ========================================
+        // FUNCIÓN AUXILIAR
+        // ========================================
+        
+        function verificarCodigoCompleto() {
+            if (resultadoLista !== null && resultadoNumero !== null) {
+                ultimoCodigo = `${resultadoLista}-${resultadoNumero}`;
+                
+                // Mostrar el código ganador en la sección especial
+                document.getElementById('codigoGanadorDisplay').textContent = ultimoCodigo;
+                document.getElementById('codigoGanadorSection').classList.add('visible');
+                
+                // Efecto especial cuando se completa el código
+                setTimeout(() => {
+                    confetti.launch();
+                    
+                    // Sonido especial
+                    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    const frequencies = [523, 659, 784, 1047];
+                    
+                    frequencies.forEach((freq, i) => {
+                        setTimeout(() => {
+                            const oscillator = audioCtx.createOscillator();
+                            const gainNode = audioCtx.createGain();
+
+                            oscillator.connect(gainNode);
+                            gainNode.connect(audioCtx.destination);
+
+                            oscillator.frequency.value = freq;
+                            oscillator.type = 'sine';
+
+                            gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+
+                            oscillator.start(audioCtx.currentTime);
+                            oscillator.stop(audioCtx.currentTime + 0.4);
+                        }, i * 150);
+                    });
+                }, 300);
+            } else {
+                // Ocultar la sección si no hay código completo
+                document.getElementById('codigoGanadorSection').classList.remove('visible');
+            }
+        }
+
+        // ========================================
+        // REDIMENSIONAR CANVAS DE CONFETI
+        // ========================================
+        window.addEventListener('resize', () => {
+            confetti.canvas.width = window.innerWidth;
+            confetti.canvas.height = window.innerHeight;
+        });
+
+        // ========================================
+        // FUNCIONES DEL MODAL FINAL
+        // ========================================
+        function mostrarModalFinal() {
+            document.getElementById('modalFinal').classList.add('visible');
+            confetti.launch();
+            
+            // Sonido de celebración final
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const frequencies = [523, 659, 784, 1047, 1319];
+            
+            frequencies.forEach((freq, i) => {
+                setTimeout(() => {
+                    const oscillator = audioCtx.createOscillator();
+                    const gainNode = audioCtx.createGain();
+
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+
+                    oscillator.frequency.value = freq;
+                    oscillator.type = 'sine';
+
+                    gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+
+                    oscillator.start(audioCtx.currentTime);
+                    oscillator.stop(audioCtx.currentTime + 0.5);
+                }, i * 200);
+            });
+        }
+
+        function cerrarModalFinal() {
+            document.getElementById('modalFinal').classList.remove('visible');
+        }
+    </script>
+</body>
+</html>
